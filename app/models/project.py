@@ -74,8 +74,12 @@ class Project(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     created_by = Column(Integer, ForeignKey("users.id"), nullable=False)
 
+    # Sector classification
+    sector_id = Column(Integer, ForeignKey("sectors.id"), nullable=True, index=True)
+
     # Relationships
     created_by_user = relationship("User", back_populates="created_projects")
+    sector = relationship("Sector", back_populates="projects")
     members = relationship("ProjectMember", back_populates="project", cascade="all, delete-orphan")
     budgets = relationship("Budget", back_populates="project", cascade="all, delete-orphan")
     documents = relationship("Document", back_populates="project", cascade="all, delete-orphan")
